@@ -1,0 +1,45 @@
+﻿
+Imports System.Data.SqlClient
+Imports System.Data
+Partial Class search_organ
+    Inherits System.Web.UI.Page
+    Dim connectionString As String = ConfigurationManager.ConnectionStrings("ConString").ConnectionString
+    Dim db As New SqlConnection(connectionString)
+    Protected Sub Page_Load(sender As Object, e As EventArgs) Handles Me.Load
+        db.Open()
+    End Sub
+    Protected Sub Repeater1_ItemCommand(source As Object, e As RepeaterCommandEventArgs) Handles Repeater1.ItemCommand
+        Dim id As String = e.CommandArgument
+        Dim t1 As Label
+        Dim s As String
+        t1 = e.Item.FindControl("Label1")
+        Select Case e.CommandName
+            Case ("delete")
+                Session("pid") = t1.Text
+                s = "delete from donor where id=" & t1.Text
+                Dim cmd As New SqlCommand(s, db)
+                cmd.ExecuteNonQuery()
+                Response.Write("<script LANGUAGE='JavaScript'>alert('Donor Deleted Successfully')</script>")
+
+        End Select
+        display()
+
+    End Sub
+    Public Sub display()
+        Dim s As String
+
+        s = "select * from donor where organ='" & DropDownList1.Text & "'"
+
+        Dim adp As New SqlDataAdapter(s, db)
+        Dim ds As New DataSet
+        'Dim cmd As OleDbCommand
+
+        adp.Fill(ds, "donor")
+        Repeater1.DataSource = ds.Tables("donor")
+        Repeater1.DataBind()
+    End Sub
+
+    Protected Sub Button1_Click(sender As Object, e As EventArgs) Handles Button1.Click
+        display()
+    End Sub
+End Class

@@ -1,0 +1,12 @@
+.vs/
+bin/
+obj/
+
+*.user
+*.suo
+*.cache
+
+App_Data/*.ldf
+App_Data/*.mdf
+
+index_files/

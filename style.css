@@ -1,0 +1,26 @@
+﻿  .form-select:focus {
+  box-shadow: none!important;
+  border-color:#FF3780!important;
+}    
+.form-control:focus {
+  box-shadow: none!important;
+  border-color:#FF3780!important; 
+}
+
+.form-select{
+  
+}    
+.form-control{
+  
+}
+li a {
+    color:#F9E8EF!important;
+}
+.dashboard {
+    color:#F13180!important;
+    font-size:18px;
+    
+}
+.btn {
+    box-shadow: none!important;
+}
